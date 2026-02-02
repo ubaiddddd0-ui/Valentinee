@@ -1,0 +1,153 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#ff6a88,#ff99ac);
+  font-family:Arial, sans-serif;
+  text-align:center;
+  overflow:hidden;
+  color:#fff;
+  position:relative;
+}
+h1{
+  margin-top:80px;
+  padding:0 10px;
+}
+button{
+  padding:15px 26px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  z-index:2;
+  position:relative;
+}
+#yes{
+  background:#ff2f6e;
+  color:#fff;
+}
+#no{
+  background:#fff;
+  color:#333;
+  position:absolute;
+  z-index:2;
+}
+
+/* hearts */
+.heart{
+  position:fixed;
+  bottom:-10px;
+  font-size:24px;
+  animation:float 6s linear infinite;
+  z-index:1;
+}
+@keyframes float{
+  0%{transform:translateY(0);opacity:1}
+  100%{transform:translateY(-100vh);opacity:0}
+}
+
+/* fireworks */
+.fire{
+  position:fixed;
+  font-size:28px;
+  animation:pop 1.8s ease-out forwards;
+  z-index:3;
+}
+@keyframes pop{
+  0%{transform:scale(0);opacity:1}
+  100%{transform:scale(2);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<h1>💖 Will you be my Valentine? 💖</h1>
+
+<button id="yes">Yes 😍</button>
+<button id="no">No 🙄</button>
+
+<script>
+// ===== MUSIC SETUP =====
+// Soft romantic beat
+const music = new Audio("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3");
+music.loop = true;
+
+// Play music on first tap anywhere
+function playMusic(){
+    music.play().catch(()=>{});
+}
+document.body.addEventListener("click", playMusic, {once:true});
+
+// ===== NO BUTTON LOGIC =====
+let noCount = 0;
+const noTexts = [
+  "Soch lo 😏","Mere sath aisa karengi? 🥺","Dil toot jayega 💔",
+  "Please na bolo 🙈","Dobara soch lo 😌","Itni jaldi No? 😶",
+  "Man jao na ❤️","Aakhri moka 😭","Sach mein? 😐",
+  "Bas yaar 😵","Okay last 😅","No allowed nahi 😎"
+];
+const noBtn = document.getElementById("no");
+
+function moveNo(){
+  noCount++;
+  if(noCount <= noTexts.length) noBtn.innerText = noTexts[noCount-1];
+  noBtn.style.left = Math.random()*(window.innerWidth-120)+"px";
+  noBtn.style.top  = Math.random()*(window.innerHeight-120)+"px";
+  if(noCount >= 12) noBtn.style.display="none";
+}
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+// ===== HEARTS ANIMATION =====
+const heartEmojis = ["❤️","💖","💜","💙","💛","💘","💕"];
+setInterval(()=>{
+  let h = document.createElement("div");
+  h.className="heart";
+  h.textContent=heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+  h.style.left = Math.random()*100+"vw";
+  h.style.fontSize = (20+Math.random()*15)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},300);
+
+// ===== YES BUTTON LOGIC =====
+const yesBtn = document.getElementById("yes");
+yesBtn.addEventListener("click", ()=>{
+  yesBtn.style.display="none";
+  noBtn.style.display="none";
+  playMusic(); // play music if not already
+  document.querySelector("h1").innerText="💘 Yayyy! I love you 💘";
+
+  // LOVE MESSAGE
+  setTimeout(()=>{
+    let p = document.createElement("p");
+    p.style.fontSize="20px";
+    p.style.marginTop="20px";
+    p.innerHTML = "Arika I love you ❤️<br>You will always be my Valentine 😗<br>Mera cute bacha 💋";
+    document.body.appendChild(p);
+  },500);
+
+  // FIREWORKS
+  const emojis = ["🎆","✨","💥","🎇"];
+  const interval = setInterval(()=>{
+    for(let i=0;i<10;i++){
+      let f = document.createElement("div");
+      f.className="fire";
+      f.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      f.style.left = Math.random()*100+"vw";
+      f.style.top  = Math.random()*100+"vh";
+      document.body.appendChild(f);
+      setTimeout(()=>f.remove(),1800);
+    }
+  },200);
+
+  setTimeout(()=>clearInterval(interval),3000);
+});
+</script>
+
+</body>
+</html>
